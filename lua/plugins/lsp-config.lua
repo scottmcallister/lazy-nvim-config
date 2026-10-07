@@ -10,7 +10,7 @@ return {
     "williamboman/mason-lspconfig.nvim",
     lazy = false,
     opts = {
-      ensure_installed = { "ruby_lsp", "lua_ls", "ts_ls", "jdtls", "emmet_ls" },
+      ensure_installed = { "ruby_lsp", "lua_ls", "ts_ls", "jdtls", "emmet_ls", "rust_analyzer" },
       automatic_enable = false,
     },
   },
@@ -48,13 +48,24 @@ return {
         }
       })
 
-      --
+      vim.lsp.config('rust_analyzer', {
+        capabilities = capabilities,
+        settings = {
+          ['rust-analyzer'] = {
+            checkOnSave = {
+              command = "clippy",
+            },
+          },
+        },
+      })
+
       vim.lsp.enable({
         'ruby_lsp',
         'lua_ls',
         'ts_ls',
         'jdtls',
-        'emmet_ls'
+        'emmet_ls',
+        'rust_analyzer'
       })
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
       vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, {})
